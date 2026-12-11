@@ -73,7 +73,15 @@
         };
         save();
       }
-      if (qp.get('seed')) document.documentElement.classList.add('no-anim');
+      if (qp.get('empty')) {
+        state = { profile: { sex: 'm', age: 30, height: 175, weight: 82, goal: 'lose', activity: 'mid' },
+          targets: { kcal: 2120, protein: 148, carbs: 238, fat: 64 },
+          startedAt: new Date().toISOString(), scans: 0, plan: 'egypt', log: {} };
+        save();
+      }
+      if (qp.get('stress')) { state.targets = { kcal: 3320, protein: 180, carbs: 400, fat: 90 }; state.log = {}; save(); }
+      if (qp.get('empty') || qp.get('stress')) show('v-home');
+      if (qp.get('seed') || qp.get('empty') || qp.get('stress')) document.documentElement.classList.add('no-anim');
       loadSamples();
       const sc = qp.get('screen');
       if (sc === 'settings') show('v-settings');
@@ -208,6 +216,17 @@
     return `<div class="meal-ph"><span>${esc(ch)}</span></div>`;
   }
 
+  function fitRing() {
+    const el = $('#ringLeft'); if (!el) return;
+    el.style.fontSize = '';
+    const box = el.parentElement;
+    const max = (box.clientWidth || 160) * 0.78;
+    let fs = parseFloat(getComputedStyle(el).fontSize) || 52;
+    let guard = 40;
+    while (el.scrollWidth > max && fs > 16 && guard-- > 0) { fs -= 1; el.style.fontSize = fs + 'px'; }
+  }
+  window.addEventListener('resize', () => fitRing());
+
   function renderHome() {
     const t = state.targets || { kcal: 2000, protein: 120, carbs: 200, fat: 60 };
     const list = todayEntries();
@@ -215,6 +234,7 @@
       { kcal: 0, p: 0, c: 0, f: 0 });
 
     $('#ringLeft').textContent = nf(Math.max(0, t.kcal - sum.kcal));
+    fitRing();
     $('#ringOf').textContent = `من ${nf(t.kcal)}`;
     const frac = Math.min(1, sum.kcal / t.kcal);
     const arc = $('#ringArc');
@@ -651,7 +671,8 @@
     $('#obNext').onclick = nextStep;
     $('#obBack').onclick = () => { if (obIndex > 0) { obIndex--; renderStep(); } };
     $('#targetsGo').onclick = () => show('v-home');
-    $('#fabScan').onclick = () => openSearch('camera_soon', true);
+    $('#addMealBtn').onclick = () => openSearch(null, false);
+    $('#camBtn').onclick = () => openSearch('camera_soon', true);
     $('#shutter').onclick = capture;
     $('#closeScan').onclick = closeScan;
     $('#pickFile').onclick = () => $('#fileInput').click();

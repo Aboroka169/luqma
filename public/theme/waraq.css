@@ -190,3 +190,14 @@ body{background:var(--bg);font-family:var(--font-body)}
 .log-meal b{font-family:var(--font-display);font-weight:400;font-size:15px}
 .meal-ph{width:56px;height:56px;flex:none;display:grid;place-items:center;border:1px solid var(--line);
   color:var(--accent);font-family:var(--font-display);font-size:22px;background:var(--bg2)}
+
+/* home: the two real actions, in the flow so nothing can sit on top of text */
+.home-actions{display:flex;gap:10px;margin:16px 0 6px}
+.home-actions .btn{margin:0}
+.home-actions #addMealBtn{flex:1}
+.home-actions .cam-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 14px}
+.home-actions .fab-soon{position:static;color:var(--accent);border-color:var(--accent);background:transparent;opacity:.9}
+#v-home{padding-bottom:96px}
+#v-home .meal-list{padding-bottom:8px}
+.ring-center{max-width:78%;text-align:center}
+.ring-num{display:block;line-height:1.05;max-width:100%}
