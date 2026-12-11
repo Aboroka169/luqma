@@ -74,3 +74,14 @@
   "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier."
 - Same refusal as project luqma-app-517409 earlier, so it is the account, not one project.
 - Note: the cloud browser default profile is signed in to aistudio as a57342624@gmail.com (off-limits); config-b is larajak680.
+
+## Push method (standing rule from main, 11 Dec 18:29)
+- No deploy key, no long-lived token, nothing to set up for Ahmed.
+- To push: open github.com/settings/personal-access-tokens/new in the saved browser (config-b is the
+  signed-in profile; config-h is NOT signed in), clear sudo by "Send a code via email" and reading the
+  code from larajak680@gmail.com (his connected Gmail, the only mailbox allowed), mint a fine-grained
+  token (7 days, repo Aboroka169/luqma only, Contents read/write, Metadata read-only), push, then
+  delete the token in the same session and confirm it returns 401.
+- Never ask him for a code, never read another mailbox, never keep the code anywhere.
+- If sudo asks for a password instead of a code: stop and report.
+- Push command: git -c credential.helper= push "https://Aboroka169:<TOKEN>@github.com/Aboroka169/luqma.git" main
