@@ -79,6 +79,7 @@
       if (sc === 'settings') show('v-settings');
 
       if (sc === 'home') show('v-home');
+      if (qp.get('portion')) { show('v-home'); setTimeout(async () => { const fs = await loadFoods(); const f = fs.find(x => x.id === qp.get('portion')); if (f) showPortion(f); }, 300); }
       if (sc === 'log') show('v-log');
       if (sc === 'search') { show('v-home'); const qq = new URLSearchParams(location.search).get('q') || ''; setTimeout(() => { openSearch('camera_soon', true, qq); if (qq) doSearch(qq); }, 250); }
       if (sc === 'scan') {
@@ -473,15 +474,16 @@
       const keys = [f.ar, f.en, ...(f.aliases || [])].map(normAr);
       let s = 0;
       for (const k of keys) {
-        if (k === n) s = Math.max(s, 100);
-        else if (k.startsWith(n)) s = Math.max(s, 70);
-        else if (k.includes(n)) s = Math.max(s, 40);
-        else if (n.length > 3 && n.includes(k)) s = Math.max(s, 20);
+        if (k === n) s = Math.max(s, 1000);
+        else if (k.startsWith(n)) s = Math.max(s, 700);
+        else if (k.split(' ').some(w => w.startsWith(n))) s = Math.max(s, 600);
+        else if (k.includes(n)) s = Math.max(s, 320);
+        else if (n.length > 3 && n.includes(k)) s = Math.max(s, 180);
       }
-      if (s) scored.push({ s, f });
+      if (s) scored.push({ s: s + (f.pop || 0) * 12, f });
     }
-    scored.sort((x, y) => y.s - x.s);
-    return { results: scored.slice(0, 12).map(x => x.f) };
+    scored.sort((x, y) => y.s - x.s || x.f.ar.length - y.f.ar.length);
+    return { results: scored.slice(0, 14).map(x => x.f) };
   }
 
   async function doSearch(q) {
@@ -514,7 +516,7 @@
       const kcal = Math.round(f.kcal * m), p = Math.round(f.p * m), c = Math.round(f.c * m), fa = Math.round(f.f * m);
       $('#resultBody').innerHTML = `
         <div class="result-name">${esc(f.ar)}</div>
-        <div class="result-sub"><span>${esc(f.portion)} · ${nf(Math.round(f.grams * m))} جم</span></div>
+        <div class="result-sub"><span>${esc(f.portion)} · ${nf(Math.round(f.grams * m))} جم${f.est ? ' · تقديري' : ''}</span></div>
         <div class="ruler" style="margin:4px 0 18px">
           ${[[0.5, 'نص'], [1, 'زي ما هي'], [1.5, 'مرة ونص'], [2, 'ضعف']].map(([v, l]) =>
             `<button data-m="${v}" class="${Math.abs(v - m) < 0.01 ? 'sel' : ''}">${l}</button>`).join('')}

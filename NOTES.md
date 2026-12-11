@@ -67,3 +67,10 @@
   Mansaf -> "مقبلات مشوية", Molokheya -> "خليط خضار", Breakfast_in_Cairo -> refused to look at the image.
   Latency 3-13s. Verdict: free but not usable for Egyptian/Gulf dishes.
 - cf-test.js runs the six photos; provider adapter NOT written because quality failed.
+
+## Gemini free tier: confirmed refused (11 Dec, 14:44)
+- AI Studio key created on larajak680@gmail.com, project BEKA (37228360632), named "luqma vision", no card needed.
+- Key lives in .env as GEMINI_API_KEY. Every call returns 403:
+  "The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgrade to the paid tier."
+- Same refusal as project luqma-app-517409 earlier, so it is the account, not one project.
+- Note: the cloud browser default profile is signed in to aistudio as a57342624@gmail.com (off-limits); config-b is larajak680.
