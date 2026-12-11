@@ -77,7 +77,7 @@
       loadSamples();
       const sc = qp.get('screen');
       if (sc === 'settings') show('v-settings');
-      if (sc === 'paywall') { show('v-settings'); setTimeout(() => openPaywall(true), 300); }
+
       if (sc === 'home') show('v-home');
       if (sc === 'log') show('v-log');
       if (sc === 'search') { show('v-home'); const qq = new URLSearchParams(location.search).get('q') || ''; setTimeout(() => { openSearch('camera_soon', true, qq); if (qq) doSearch(qq); }, 250); }
@@ -348,9 +348,6 @@
     state.scans = (state.scans || 0) + 1;
     save();
     showResult(r);
-    if (state.scans >= (CFG.trial.showOfferAfterScans || 3) && !state.planChosen) {
-      setTimeout(() => { if (!state.planChosen) openPaywall(true); }, 2800);
-    }
   }
 
   /* ---------------- result ---------------- */
@@ -601,56 +598,16 @@
       ['الهدف', goal], ['هدف السعرات', t.kcal ? `${nf(t.kcal)} سعر` : '']
     ].map(([k, v]) => `<div class="prow"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
 
-    const plan = CFG.plans[state.plan] || CFG.plans[CFG.defaultPlan];
-    const started = state.startedAt ? new Date(state.startedAt) : new Date();
-    const daysUsed = Math.floor((Date.now() - started.getTime()) / 86400000);
-    const left = Math.max(0, CFG.trial.days - daysUsed);
-    $('#planState').innerHTML = plan.free
-      ? `<div class="plan-state"><span class="big">مجاني</span>
-          <span class="small">النسخة المصرية مجانية. الاشتراك بيبدأ في الخليج بس.</span></div>`
-      : `<div class="plan-state"><span class="big">${left ? `مجاني ${left} يوم` : 'خلص الشهر المجاني'}</span>
-          <span class="small">بعد كده ${plan.monthly} ${plan.symbol} في الشهر، أو ${plan.yearly} ${plan.symbol} في السنة.</span></div>`;
 
     const q = HEALTH && HEALTH.quota;
     $('#devRows').innerHTML = [
       ['الإصدار', CFG.app.version],
-      ['محرك التحليل', (HEALTH && HEALTH.models && HEALTH.models.primary) || ''],
-      ['حالة المفتاح', HEALTH && HEALTH.key ? 'متظبط' : 'مش متظبط (تحليل الصور واقف)'],
-      ['تحليلات النهاردة', q ? `${q.primary.used} من ${q.primary.limit}` : '']
+      ['الحالة', 'نسخة تجريبية مبكرة']
     ].map(([k, v]) => `<div class="prow"><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   }
 
-  /* ---------------- paywall ---------------- */
-  function openPaywall(auto) {
-    const gulf = CFG.plans.gulf, eg = CFG.plans.egypt;
-    const plan = CFG.plans[state.plan] || eg;
-    $('#paywallBody').innerHTML = `
-      <div class="sheet-head"><h3>${auto ? 'شهر مجاني كامل' : 'الباقات'}</h3>
-        <button class="icon-btn" id="closePaywall">✕</button></div>
-      <p class="result-note" style="margin-bottom:16px">
-        أول ${CFG.trial.days} يوم مجاني بالكامل، من غير كارت ومن غير ما نطلب منك حاجة.
-        بعد كده تقدر تكمّل على الباقة اللي تناسبك، أو تفضل على النسخة المجانية.
-      </p>
-      <div class="plan-option ${plan.id === 'gulf' ? 'sel' : ''}" data-plan="gulf">
-        <div><b>باقة الخليج</b><span>${gulf.monthly} ${gulf.symbol} في الشهر · ${gulf.yearly} ${gulf.symbol} في السنة</span></div>
-        <div class="plan-price">${gulf.monthly} ${gulf.symbol}</div>
-      </div>
-      <div class="plan-option ${plan.id === 'egypt' ? 'sel' : ''}" data-plan="egypt">
-        <div><b>النسخة المصرية</b><span>مجانية بالكامل</span></div>
-        <div class="plan-price">مجانًا</div>
-      </div>
-      <div class="sheet-actions"><button class="btn primary" id="planDone">تمام</button></div>`;
-    openSheet('#sheetPaywall');
-    $$('#paywallBody .plan-option').forEach(el => el.onclick = () => {
-      state.plan = el.dataset.plan;
-      state.planChosen = true;
-      save();
-      $$('#paywallBody .plan-option').forEach(x => x.classList.toggle('sel', x === el));
-      renderSettings();
-    });
-    $('#closePaywall').onclick = closeSheets;
-    $('#planDone').onclick = () => { state.planChosen = true; save(); closeSheets(); renderSettings(); };
-  }
+  /* ---------------- paywall (removed until there is real billing) ---------------- */
+  function openPaywall() { return; }
 
   /* ---------------- dev samples ---------------- */
   async function loadSamples() {
@@ -700,7 +657,6 @@
     $('#closeSearch').onclick = closeSheets;
     $('#searchInput').oninput = e => { clearTimeout(window._s); window._s = setTimeout(() => doSearch(e.target.value), 180); };
     $('#avatarBtn').onclick = () => show('v-settings');
-    $('#openPaywall').onclick = () => openPaywall(false);
     $('#editProfile').onclick = () => startOnboarding();
     $('#resetAll').onclick = () => {
       if (confirm('هتمسح كل حاجة: بياناتك ووجباتك. متأكد؟')) {
