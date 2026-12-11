@@ -5,3 +5,5 @@ data/
 hf-test.js
 cf-test.js
 test-live.js
+CREDENTIALS-LOCAL.md
+.ghtok
