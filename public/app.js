@@ -79,7 +79,7 @@
       if (sc === 'settings') show('v-settings');
       if (sc === 'paywall') { show('v-settings'); setTimeout(() => openPaywall(true), 300); }
       if (sc === 'home') show('v-home');
-      if (sc === 'search') { show('v-home'); setTimeout(() => openSearch('camera_soon', true), 250); }
+      if (sc === 'search') { show('v-home'); const qq = new URLSearchParams(location.search).get('q') || ''; setTimeout(() => { openSearch('camera_soon', true, qq); if (qq) doSearch(qq); }, 250); }
       if (sc === 'scan') {
         show('v-home');
         setTimeout(() => {
