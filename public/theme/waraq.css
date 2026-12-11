@@ -3,9 +3,9 @@
    This file carries the whole skin: colours, type, radii, rules, shadows.
    Switching direction = point index.html at another file in this folder. */
 
-@font-face{font-family:Amiri;src:url(/assets/fonts/amiri-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Amiri;src:url(/assets/fonts/amiri-700.woff2) format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Aref Ruqaa';src:url(/assets/fonts/aref-400.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Amiri;src:url(../assets/fonts/amiri-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url(../assets/fonts/amiri-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Aref Ruqaa';src:url(../assets/fonts/aref-400.woff2) format('woff2');font-weight:400 700;font-display:swap}
 
 :root{
   --bg:#F3ECDF; --bg2:#F7F1E6; --card:#F7F1E6; --card2:#EDE5D6; --line:#D7CBB6;
