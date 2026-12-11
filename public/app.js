@@ -202,6 +202,11 @@
   }
 
   /* ---------------- home ---------------- */
+  function mealPh(name) {
+    const ch = (name || '؟').trim().charAt(0);
+    return `<div class="meal-ph"><span>${esc(ch)}</span></div>`;
+  }
+
   function renderHome() {
     const t = state.targets || { kcal: 2000, protein: 120, carbs: 200, fat: 60 };
     const list = todayEntries();
@@ -230,13 +235,14 @@
 
     $('#mealList').innerHTML = list.length
       ? list.map(e => `<div class="meal" data-id="${e.id}">
-          ${e.img ? `<img src="${e.img}" alt="">` : `<div class="meal-ph"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></svg></div>`}
+          ${e.img ? `<img src="${e.img}" alt="">` : mealPh(e.name)}
           <div class="meal-txt"><b>${esc(e.name)}</b><span>${esc(e.portion || '')} · ${esc(e.time || '')}</span></div>
           <div class="meal-kcal">${nf(e.kcal)}</div>
         </div>`).join('')
       : `<div class="empty"><b>لسه مسجلتش حاجة النهاردة</b>
-          <span>صوّر أول طبق، والباقي بيتحسب لوحده.</span></div>`;
+          <span>اختار أول طبق من القايمة، والباقي بيتحسب لوحده.</span></div>`;
 
+    $$('#mealList img').forEach(im => { im.onerror = () => { im.outerHTML = mealPh(im.alt || ''); }; });
     $$('#mealList .meal').forEach(el => el.onclick = () => {
       const e = todayEntries().find(x => x.id === el.dataset.id);
       if (e) showSaved(e);
@@ -573,8 +579,11 @@
       const list = entriesFor(dayKey(d));
       if (!list.length) return;
       const total = list.reduce((a, e) => a + e.kcal, 0);
-      rows.push(`<div class="log-row"><div><b>${names[d.getDay()]} ${d.getDate()}</b><br>
-        <span>${list.length} وجبة</span></div><b>${nf(total)} سعر</b></div>`);
+      rows.push(`<div class="log-day">
+        <div class="log-row"><div><b>${names[d.getDay()]} ${d.getDate()}</b><br>
+        <span>${list.length} وجبة</span></div><b>${nf(total)} سعر</b></div>
+        <div class="log-meals">${list.map(e => `<div class="log-meal"><span>${esc(e.name)}</span><b>${nf(e.kcal)}</b></div>`).join('')}</div>
+      </div>`);
     });
     $('#logList').innerHTML = rows.length ? rows.join('')
       : `<div class="empty"><b>لسه مفيش سجل</b><span>أول ما تسجل وجبة هتظهر هنا.</span></div>`;
