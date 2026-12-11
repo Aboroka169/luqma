@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0A0B0D">
+<title>لُقمة</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/theme/waraq.css">
+</head>
+<body>
+<div id="app" class="phone">
+
+  <!-- ===== welcome ===== -->
+  <section class="view" id="v-welcome">
+    <div class="welcome-top">
+      <div class="logo" aria-label="لُقمة">
+        <svg viewBox="0 0 48 48" width="56" height="56" fill="none">
+          <circle cx="24" cy="24" r="19" stroke="var(--accent)" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="11.5" stroke="var(--accent)" stroke-width="1.4" opacity=".45"/>
+          <path d="M24 13.5a10.5 10.5 0 0 1 9.1 15.7" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="28.6" cy="18.4" r="2.6" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <h1 class="brand">لُقمة</h1>
+      <p class="lead">صوّر طبقك.<br>اعرف سعراته في ٣ ثواني.</p>
+      <p class="sub">بالعربي، وبيعرف أكلنا: كشري، فول، طعمية، ملوخية، كبسة، منسف.</p>
+    </div>
+    <div class="welcome-bottom">
+      <button class="btn primary" id="startBtn">يلا نبدأ</button>
+      <p class="tiny">شهر كامل مجاني. من غير كارت، ومن غير ما نسألك تدفع في أول دقيقة.</p>
+    </div>
+  </section>
+
+  <!-- ===== onboarding ===== -->
+  <section class="view" id="v-onboard">
+    <header class="ob-head">
+      <button class="icon-btn" id="obBack" aria-label="رجوع">‹</button>
+      <div class="dots" id="obDots"></div>
+      <span class="ob-count" id="obCount">١ / ٦</span>
+    </header>
+    <div class="ob-body" id="obBody"></div>
+    <footer class="ob-foot">
+      <button class="btn primary" id="obNext" disabled>التالي</button>
+    </footer>
+  </section>
+
+  <!-- ===== targets ===== -->
+  <section class="view" id="v-targets">
+    <div class="targets-wrap">
+      <p class="eyebrow">هدفك في اليوم</p>
+      <div class="target-kcal"><span id="tKcal">0</span><small>سعر حراري</small></div>
+      <div class="target-macros" id="tMacros"></div>
+      <p class="target-note" id="tNote"></p>
+      <button class="btn primary" id="targetsGo">تمام، يلا نصوّر</button>
+    </div>
+  </section>
+
+  <!-- ===== home ===== -->
+  <section class="view" id="v-home">
+    <header class="home-head">
+      <div>
+        <p class="eyebrow" id="greeting">صباح الخير</p>
+        <h2 class="home-title">النهاردة</h2>
+      </div>
+      <button class="avatar" id="avatarBtn" aria-label="الحساب">أ</button>
+    </header>
+
+    <div class="ring-card">
+      <div class="ring">
+        <svg viewBox="0 0 200 200" width="200" height="200">
+          <circle cx="100" cy="100" r="86" stroke="#1B1F24" stroke-width="14" fill="none"/>
+          <circle id="ringArc" cx="100" cy="100" r="86" stroke="url(#g1)" stroke-width="14" fill="none"
+                  stroke-linecap="round" stroke-dasharray="540.3" stroke-dashoffset="540.3"
+                  transform="rotate(-90 100 100)"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C4F04D"/>
+              <stop offset="100%" stop-color="#8FE04A"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-num" id="ringLeft">0</span>
+          <span class="ring-lbl">فاضل</span>
+          <span class="ring-sub" id="ringOf">من ٠</span>
+        </div>
+      </div>
+      <div class="macros" id="macroBars"></div>
+    </div>
+
+    <div class="day-head">
+      <h3>الوجبات</h3>
+      <span class="pill" id="mealCount">٠ وجبة</span>
+    </div>
+    <div id="mealList" class="meal-list"></div>
+
+    <button class="fab" id="fabScan" aria-label="صوّر طبق">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2c.5 0 .9-.3 1.1-.7l.5-1c.2-.4.6-.7 1.1-.7h3.2c.5 0 .9.3 1.1.7l.5 1c.2.4.6.7 1.1.7h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke-linejoin="round"/>
+        <circle cx="12" cy="12.5" r="3.4"/>
+      </svg>
+      <span>صوّر</span>
+      <i class="fab-soon">قريباً</i>
+    </button>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="home">اليوم</button>
+      <button class="tab" data-tab="log">السجل</button>
+      <button class="tab" data-tab="settings">الحساب</button>
+    </nav>
+  </section>
+
+  <!-- ===== log ===== -->
+  <section class="view" id="v-log">
+    <header class="home-head">
+      <div>
+        <p class="eyebrow">آخر ٧ أيام</p>
+        <h2 class="home-title">السجل</h2>
+      </div>
+    </header>
+    <div class="week-strip" id="weekStrip"></div>
+    <div id="logList" class="log-list"></div>
+    <nav class="tabbar">
+      <button class="tab" data-tab="home">اليوم</button>
+      <button class="tab active" data-tab="log">السجل</button>
+      <button class="tab" data-tab="settings">الحساب</button>
+    </nav>
+  </section>
+
+  <!-- ===== settings ===== -->
+  <section class="view" id="v-settings">
+    <header class="home-head">
+      <div>
+        <p class="eyebrow">حسابك</p>
+        <h2 class="home-title">الإعدادات</h2>
+      </div>
+    </header>
+    <div class="card profile-card">
+      <div class="profile-rows" id="profileRows"></div>
+      <button class="btn ghost" id="editProfile">تعديل بياناتي</button>
+    </div>
+    <div class="card plan-card">
+      <p class="eyebrow">الاشتراك</p>
+      <div id="planState"></div>
+      <button class="btn ghost" id="openPaywall">شوف الباقات</button>
+    </div>
+    <div class="card dev-card">
+      <p class="eyebrow">عن التطبيق</p>
+      <div class="dev-rows" id="devRows"></div>
+      <button class="btn ghost danger" id="resetAll">مسح البيانات</button>
+    </div>
+    <nav class="tabbar">
+      <button class="tab" data-tab="home">اليوم</button>
+      <button class="tab" data-tab="log">السجل</button>
+      <button class="tab active" data-tab="settings">الحساب</button>
+    </nav>
+  </section>
+
+  <!-- ===== scan ===== -->
+  <section class="view overlay" id="v-scan">
+    <div class="scan-stage">
+      <video id="cam" playsinline muted></video>
+      <img id="shot" alt="">
+      <div class="scan-frame"><span></span></div>
+      <div class="scan-line" id="scanLine"></div>
+    </div>
+    <div class="scan-bottom">
+      <div id="scanIdle">
+        <p class="scan-hint">حطّ الموبايل على الطبق، وخلي الأكل في النص.</p>
+        <div class="scan-actions">
+          <button class="icon-btn big" id="closeScan" aria-label="إغلاق">✕</button>
+          <button class="shutter" id="shutter" aria-label="صوّر"></button>
+          <button class="icon-btn big" id="pickFile" aria-label="من المعرض">▤</button>
+        </div>
+      </div>
+      <div id="scanBusy" class="scan-busy hidden">
+        <div class="spinner"></div>
+        <p class="busy-line" id="busyLine">بندقق في الطبق...</p>
+      </div>
+    </div>
+    <div class="dev-samples hidden" id="devSamples"></div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </section>
+
+  <!-- ===== result sheet ===== -->
+  <section class="sheet" id="sheetResult">
+    <div id="resultBody"></div>
+  </section>
+
+  <!-- ===== search sheet ===== -->
+  <section class="sheet" id="sheetSearch">
+    <div class="sheet-head">
+      <h3>دوّر على الأكل</h3>
+      <button class="icon-btn" id="closeSearch">✕</button>
+    </div>
+    <input class="search-input" id="searchInput" placeholder="اكتب اسم الأكل: كشري، كبسة، شاورما..." autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+  </section>
+
+  <!-- ===== paywall sheet ===== -->
+  <section class="sheet" id="sheetPaywall">
+    <div id="paywallBody"></div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

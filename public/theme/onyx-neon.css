@@ -1,0 +1,62 @@
+/* ===== THEME: onyx-neon (working default, not chosen yet) =====
+   Every colour, size, radius and shadow in the app lives here.
+   To switch direction: copy this file, change the values, and point
+   index.html's <link rel="stylesheet" href="/theme/onyx-neon.css">
+   at the new file. Nothing else needs to change. */
+:root{
+  --bg:#0A0B0D; --bg2:#0E1013; --card:#14161A; --card2:#191C21; --line:#22262C;
+  --text:#F2F4F6; --muted:#8B929C; --dim:#5D646E;
+  --accent:#C4F04D; --accent-dim:#8FE04A; --warm:#FF7A45;
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --pad:20px;
+}
+
+/* type scale */
+:root{
+  --f-brand:56px; --f-h1:30px; --f-h2:27px; --f-num:54px; --f-ring:46px;
+  --f-body:15px; --f-small:13px; --f-tiny:12px;
+  --w-black:900; --w-bold:800; --w-semi:700;
+  --shadow-card:0 30px 60px -40px #000;
+  --shadow-fab:0 18px 44px -16px #C4F04Daa;
+  --sheet-bg:#0E1013;
+}
+
+/* every remaining literal colour, centralised so a new theme can override each one */
+:root{
+  --c-000:#000;
+  --c-00000066:#00000066;
+  --c-050607:#050607;
+  --c-0a0b0d:#0A0B0D;
+  --c-0a0b0d00:#0A0B0D00;
+  --c-0a0b0dee:#0A0B0DEE;
+  --c-12151a:#12151A;
+  --c-171c12:#171C12;
+  --c-1a1712:#1A1712;
+  --c-1b1f24:#1B1F24;
+  --c-1b2415:#1B2415;
+  --c-20242a:#20242A;
+  --c-23272e:#23272E;
+  --c-241b15:#241B15;
+  --c-2a2f36:#2A2F36;
+  --c-2a3a1b:#2A3A1B;
+  --c-2e343c:#2E343C;
+  --c-33291b:#33291B;
+  --c-33383f:#33383F;
+  --c-3a2a1b:#3A2A1B;
+  --c-5d646e:#5D646E;
+  --c-c4f04d:#C4F04D;
+  --c-c4f04d14:#C4F04D14;
+  --c-c4f04d33:#C4F04D33;
+  --c-c4f04d66:#C4F04D66;
+  --c-c4f04d88:#C4F04D88;
+  --c-c4f04daa:#C4F04Daa;
+  --c-d8c7a8:#D8C7A8;
+  --c-f2f4f6:#F2F4F6;
+  --c-cfd3d8:#cfd3d8;
+  --c-e6e8ea:#e6e8ea;
+  --c-fff:#fff;
+  --c-ffffff08:#ffffff08;
+  --c-ffffff1a:#ffffff1a;
+  --c-ffffff2e:#ffffff2e;
+  --c-ffffff33:#ffffff33;
+}

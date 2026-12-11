@@ -1,0 +1,180 @@
+/* ===== THEME: ورق (direction 2) =====
+   Cream paper, near-black ink, one restrained accent, printed-card feel.
+   This file carries the whole skin: colours, type, radii, rules, shadows.
+   Switching direction = point index.html at another file in this folder. */
+
+@font-face{font-family:Amiri;src:url(/assets/fonts/amiri-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Amiri;src:url(/assets/fonts/amiri-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Aref Ruqaa';src:url(/assets/fonts/aref-400.woff2) format('woff2');font-weight:400 700;font-display:swap}
+
+:root{
+  --bg:#F3ECDF; --bg2:#F7F1E6; --card:#F7F1E6; --card2:#EDE5D6; --line:#D7CBB6;
+  --text:#1A1512; --muted:#6B5F52; --dim:#9A8E7E;
+  --accent:#A33B29; --accent-dim:#8C3222; --warm:#A33B29;
+
+  --r-lg:0px; --r-md:0px; --r-sm:0px;
+  --pad:22px;
+
+  --font-display:'Aref Ruqaa',Amiri,Georgia,serif;
+  --font-body:Amiri,Georgia,serif;
+
+  --f-brand:46px; --f-h1:30px; --f-h2:26px; --f-num:64px; --f-ring:52px;
+  --f-body:16px; --f-small:13px; --f-tiny:12px;
+  --w-black:700; --w-bold:700; --w-semi:400;
+
+  --shadow-card:none; --shadow-fab:none;
+  --sheet-bg:#F7F1E6;
+
+  /* every literal colour from the old skin, remapped so nothing goes neon */
+  --c-0a0b0d:#F3ECDF; --c-0e1013:#F7F1E6; --c-14161a:#F7F1E6; --c-191c21:#EDE5D6;
+  --c-1b1f24:#E4DAC7; --c-20242a:#D7CBB6; --c-22262c:#D7CBB6; --c-23272e:#CFC2AC;
+  --c-2a2f36:#C4B69E; --c-2e343c:#B6A78E; --c-33383f:#B6A78E;
+  --c-f2f4f6:#1A1512; --c-e6e8ea:#1A1512; --c-cfd3d8:#6B5F52; --c-8b929c:#6B5F52; --c-5d646e:#9A8E7E;
+  --c-c4f04d:#A33B29; --c-8fe04a:#8C3222; --c-ff7a45:#A33B29;
+  --c-171c12:#F0E7D7; --c-1b2415:#F0E7D7; --c-2a3a1b:#C9B79B; --c-241b15:#F0E7D7; --c-3a2a1b:#C9B79B;
+  --c-1a1712:#F0E7D7; --c-33291b:#C9B79B; --c-d8c7a8:#6B5F52;
+  --c-ffffff33:#00000022; --c-ffffff1a:#00000018; --c-ffffff2e:#00000022; --c-c4f04d14:#A33B2910;
+  --c-c4f04d66:#A33B2933; --c-c4f04daa:#A33B2944; --c-c4f04d88:#A33B2933; --c-00000066:#00000000;
+  --c-0a0b0dcc:#F3ECDF; --c-0a0b0d00:#F3ECDF00; --c-000:#1A1512; --c-fff:#1A1512;
+}
+
+/* ---- paper, not glass ---- */
+body{background:var(--bg);font-family:var(--font-body)}
+.phone{background:var(--bg)}
+#v-welcome,#v-onboard,#v-targets,#v-home,#v-log,#v-settings{background:var(--bg)}
+
+/* ---- type ---- */
+.brand,.result-name{font-family:var(--font-display);font-weight:400;letter-spacing:0}
+.home-title,.ob-q,.plan-state .big,.sheet-head h3{font-family:var(--font-body);font-weight:700;letter-spacing:0}
+.home-title{font-size:27px;line-height:1.45}
+.ob-q{font-size:25px;line-height:1.5}
+.plan-state .big{font-size:22px;line-height:1.5}
+.sheet-head h3{font-size:20px;line-height:1.5}
+.brand{font-size:var(--f-brand);margin-top:14px;line-height:1.15}
+.eyebrow{letter-spacing:.04em;text-transform:none;color:var(--accent);font-weight:400;font-size:12px;line-height:1.6;margin-bottom:12px}
+.lead{font-weight:700}
+.ring-num,.result-kcal b,.tmacro b,.rmacro b,.meal-kcal,.plan-price{font-family:var(--font-display);font-weight:400}
+
+/* ---- rules instead of cards ---- */
+.card,.ring-card,.meal,.log-row,.empty,.num-field,.choice,.plan-option,.result-note,.rmacro,.tmacro,.macro,.sr,.search-input,.day-chip,.pill,.avatar,.icon-btn{
+  border-radius:0;box-shadow:none;background:transparent;border-color:var(--line)
+}
+.card,.ring-card{border:1px solid var(--line);padding:20px 18px}
+.meal{border:0;border-bottom:1px solid var(--line);padding:14px 0}
+.meal img,.meal-ph{border-radius:0}
+.meal-kcal{color:var(--text)}
+.log-row{border:0;border-bottom:1px solid var(--line);padding:14px 0}
+.empty{border:1px dashed var(--line)}
+.day-chip{border:1px solid var(--line);background:transparent}
+.day-chip.sel{border-color:var(--text);background:transparent}
+.day-chip.sel b{color:var(--text)}
+.pill{border:0;color:var(--dim);padding:0}
+.avatar{border:1px solid var(--line);color:var(--text)}
+.icon-btn{border:1px solid var(--line);color:var(--muted)}
+
+/* ---- ring: thin ink arc on paper ---- */
+.ring-card{box-shadow:none}
+#ringArc{stroke:var(--text) !important;stroke-width:4}
+.ring circle:first-child{stroke:var(--line)}
+.ring-num{font-size:var(--f-ring);color:var(--text)}
+.target-kcal span{color:var(--text)}
+.target-kcal small{color:var(--muted)}
+.tmacro b{color:var(--text)}
+.ring-lbl,.ring-sub{color:var(--muted)}
+.bar{height:2px;background:var(--line);border-radius:0}
+.bar i{background:var(--text);border-radius:0}
+.bar i.warm{background:var(--accent)}
+.macro-top b{font-weight:700}
+
+/* ---- buttons ---- */
+.btn{border-radius:0;font-family:var(--font-body);font-weight:700;height:54px}
+.btn.primary{background:var(--text);color:var(--bg);box-shadow:none}
+.btn.primary:disabled{background:transparent;color:var(--dim);border:1px solid var(--line)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.danger{color:var(--accent)}
+.fab{background:var(--text);color:var(--bg);border-radius:0;box-shadow:none;height:54px;padding:0 22px}
+.fab:active{transform:translateX(-50%) scale(.99)}
+.tabbar{background:var(--bg);border-top:1px solid var(--line);backdrop-filter:none}
+.tab{color:var(--dim);font-weight:400}
+.tab.active{color:var(--text);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* ---- onboarding ---- */
+.choice{border:1px solid var(--line);padding:18px 20px}
+.choice.sel{border-color:var(--text);box-shadow:none;background:transparent}
+.choice.sel::after{background:var(--accent);border-radius:0;width:8px;height:8px}
+.dots i{background:var(--line);border-radius:0;height:2px}
+.dots i.on{background:var(--accent)}
+.num-field{border:1px solid var(--line)}
+.num-field input{font-family:var(--font-display);font-size:44px}
+.ruler button{border-radius:0;background:transparent;border:1px solid var(--line)}
+.ruler button.sel{border-color:var(--text);color:var(--text)}
+
+/* ---- result: printed nutrition card ---- */
+.sheet{background:var(--bg2);border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding-top:28px}
+.sheet-grip{background:var(--line);border-radius:0;height:1px;width:100%;margin:0 0 16px}
+.result-photo{border-radius:0;height:200px}
+.result-name{font-size:44px;line-height:1.25;margin:2px 0 6px}
+.result-sub{color:var(--muted);gap:10px}
+.conf{background:transparent;border:0;color:var(--accent);padding:0;border-radius:0}
+.conf.low{background:transparent;border:0;color:var(--accent)}
+.result-kcal{border-bottom:2px solid var(--text);padding-bottom:10px;margin-bottom:0}
+.result-kcal b{font-size:var(--f-num);color:var(--text)}
+.result-kcal span{color:var(--muted)}
+.result-macros{display:block;border:1px solid var(--line);padding:2px 16px;margin:0 0 16px}
+.result-macros .rmacro{display:flex;justify-content:space-between;align-items:baseline;border:0;border-bottom:1px dotted var(--line);padding:13px 0;text-align:right}
+.result-macros .rmacro:last-child{border-bottom:0}
+.result-macros .rmacro b{font-size:19px;order:2;font-family:var(--font-display);margin-inline-start:auto}
+.result-macros .rmacro span{color:var(--muted);font-size:14px;order:1}
+.result-note{background:transparent;border:0;border-top:1px solid var(--line);padding:12px 0 0;color:var(--muted)}
+.items .item-row{border-bottom:1px dotted var(--line);padding:8px 0}
+.item-row span{color:var(--muted)}
+.degraded{background:transparent;border:1px solid var(--line);border-left:3px solid var(--accent);color:var(--muted)}
+.search-input{background:transparent;border:0;border-bottom:1px solid var(--line);padding:0 2px;height:46px}
+.search-input:focus{border-color:var(--text)}
+.sr{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px}
+.sr:active{background:var(--card2)}
+.plan-option{border:1px solid var(--line);background:transparent}
+.plan-option.sel{border-color:var(--text)}
+.plan-price{color:var(--text)}
+.toast{background:var(--text);color:var(--bg);border-radius:0}
+
+/* ---- welcome ---- */
+.logo{width:66px;height:66px;position:relative;background:transparent;border:0;box-shadow:none;display:block}
+.logo svg{display:none}
+.logo::before{content:"";position:absolute;inset:0;background:var(--text);border-radius:50%}
+.logo::after{content:"";position:absolute;width:24px;height:24px;background:var(--bg);border-radius:50%;
+  top:-1px;right:-1px}
+.tiny{color:var(--dim)}
+
+/* ---- misc ---- */
+.sheet-head h3{font-family:var(--font-body);font-weight:700;font-size:22px;letter-spacing:0}
+.prow b{font-weight:700}
+#targetsGo,.ob-foot .btn{width:100%}
+
+/* sheet headers: one deliberate rule, nothing decorative crossing the title */
+#sheetPaywall .sheet-grip,#sheetSearch .sheet-grip{display:none}
+#paywallBody{padding-top:6px}
+.sheet-head{border:0;padding-bottom:2px;margin-bottom:18px}
+.sheet-head .icon-btn{border:0;width:28px;height:28px;font-size:16px}
+
+/* screenshot/dev helper: freeze motion */
+.no-anim *,.no-anim *::before,.no-anim *::after{transition:none !important;animation-duration:.001s !important;animation-delay:0s !important}
+
+/* ---- scan overlay sits on a photo, so it keeps its own light-on-dark palette ---- */
+#v-scan .busy-line{color:#F3ECDF}
+#v-scan .scan-hint{color:#EFE7D8}
+#v-scan .icon-btn.big{background:#F3ECDF1A;border:1px solid #F3ECDF55;color:#F3ECDF}
+#v-scan .spinner{border:2.5px solid #F3ECDF33;border-top-color:#A33B29}
+#v-scan .shutter{background:#F3ECDF;box-shadow:0 0 0 5px #F3ECDF33,0 0 0 7px #F3ECDF}
+.scan-frame{border:1px solid #F3ECDF66;box-shadow:0 0 0 999px #00000055}
+.scan-line{background:linear-gradient(90deg,transparent,#A33B29,transparent);box-shadow:0 0 22px 3px #A33B2955}
+.scan-bottom{background:linear-gradient(to top,rgba(22,18,15,.94) 26%,rgba(22,18,15,0))}
+.scan-stage{background:#16120F}
+
+/* camera-not-yet badge on the shutter button */
+.fab{position:absolute;left:auto;right:18px;transform:none;width:auto;max-width:max-content;
+  height:56px;padding:0 20px;gap:9px;border-radius:0}
+.fab:active{transform:scale(.99)}
+.fab-soon{position:absolute;top:-10px;right:-10px;font-style:normal;font-family:var(--font-body);
+  font-weight:700;font-size:11px;line-height:1.7;padding:0 7px;background:var(--bg);color:#A33B29;
+  border:1px solid #A33B29;border-radius:0;letter-spacing:0}
