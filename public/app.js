@@ -67,8 +67,8 @@
           startedAt: new Date(Date.now() - 4 * 86400000).toISOString(),
           scans: 5, plan: 'egypt',
           log: { [k]: [
-            { id: 'a1', name: 'كشري', portion: 'طبق متوسط', grams: 350, kcal: 550, p: 18, c: 100, f: 8, time: '14:20', img: '/test/Egyptian_food_Koshary.jpg' },
-            { id: 'a2', name: 'فول مدمس', portion: 'طبق', grams: 250, kcal: 330, p: 18, c: 40, f: 10, time: '09:10', img: '/test/Breakfast_in_Cairo.jpg' }
+            { id: 'a1', name: 'كشري', portion: 'طبق متوسط', grams: 350, kcal: 550, p: 18, c: 100, f: 8, time: '14:20', img: 'test/Egyptian_food_Koshary.jpg' },
+            { id: 'a2', name: 'فول مدمس', portion: 'طبق', grams: 250, kcal: 330, p: 18, c: 40, f: 10, time: '09:10', img: 'test/Breakfast_in_Cairo.jpg' }
           ] }
         };
         save();
@@ -83,7 +83,7 @@
       if (sc === 'scan') {
         show('v-home');
         setTimeout(() => {
-          lastShot = '/test/Egyptian_food_Koshary.jpg';
+          lastShot = 'test/Egyptian_food_Koshary.jpg';
           const shot = $('#shot'); shot.src = lastShot; shot.style.display = 'block';
           $('#cam').style.display = 'none';
           $('#scanIdle').classList.add('hidden');
@@ -93,7 +93,7 @@
           $('#busyLine').textContent = 'بشوف الطبق...';
         }, 200);
       }
-      if (sc === 'result') { show('v-home'); setTimeout(() => { searchFoods('كشري').then(r=>{ lastShot='/test/Egyptian_food_Koshary.jpg'; showPortion(r.results[0]); }); }, 300); }
+      if (sc === 'result') { show('v-home'); setTimeout(() => { searchFoods('كشري').then(r=>{ lastShot='test/Egyptian_food_Koshary.jpg'; showPortion(r.results[0]); }); }, 300); }
     }
   }
 
